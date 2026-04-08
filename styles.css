@@ -432,6 +432,16 @@ input{font:inherit; color:inherit; background:none; border:0; outline:0}
   font-size:.66rem; letter-spacing:.1em;
   color:var(--dim);
 }
+.m-dot{
+  width:.45rem; height:.45rem; border-radius:50%;
+  background:var(--amber);
+  flex-shrink:0;
+  animation:m-dot-pulse 2.4s ease-in-out infinite;
+}
+@keyframes m-dot-pulse{
+  0%,100%{opacity:1}
+  50%{opacity:.25}
+}
 .m-path{flex:1; color:var(--fg); font-size:.7rem}
 .m-x{
   color:var(--dim); font-size:.8rem; letter-spacing:.1em;
