@@ -81,16 +81,15 @@
   <!-- —— detail modal ————————————————————————— -->
   <div class="modal" id="modal" aria-hidden="true">
     <div class="modal-scrim" data-close></div>
-    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <article class="modal-card" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1">
       <div class="m-bar">
-        <span class="m-dots"><i></i><i></i><i></i></span>
         <span class="m-path" id="m-path">~/ksl/artifacts/—</span>
         <button class="m-x" data-close aria-label="Close">[×]</button>
       </div>
       <pre class="m-output" id="m-output"></pre>
       <div class="m-links" id="m-links"></div>
       <div class="m-foot">
-        <span>ESC&nbsp;to&nbsp;close</span>
+        <span>ESC&nbsp;close&nbsp;&nbsp;·&nbsp;&nbsp;↑↓&nbsp;scroll&nbsp;&nbsp;·&nbsp;&nbsp;TAB&nbsp;links</span>
         <span id="m-num">0x000</span>
       </div>
     </article>

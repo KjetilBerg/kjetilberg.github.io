@@ -432,13 +432,6 @@ input{font:inherit; color:inherit; background:none; border:0; outline:0}
   font-size:.66rem; letter-spacing:.1em;
   color:var(--dim);
 }
-.m-dots{display:flex; gap:5px}
-.m-dots i{
-  width:9px; height:9px; border-radius:50%;
-  background:var(--red);
-}
-.m-dots i:nth-child(2){background:var(--amber)}
-.m-dots i:nth-child(3){background:var(--cyan)}
 .m-path{flex:1; color:var(--fg); font-size:.7rem}
 .m-x{
   color:var(--dim); font-size:.8rem; letter-spacing:.1em;
@@ -481,8 +474,17 @@ input{font:inherit; color:inherit; background:none; border:0; outline:0}
   background:var(--amber); color:var(--ink);
   box-shadow:0 0 20px rgba(232,197,71,.5);
 }
+.m-links a:focus-visible{
+  outline: none;
+  background: rgba(232,197,71,.18);
+  box-shadow: 0 0 0 2px var(--fg), 0 0 20px rgba(232,197,71,.4);
+}
 .m-links a.sec{border-color:var(--cyan); color:var(--cyan)}
 .m-links a.sec:hover{background:var(--cyan); color:var(--ink); box-shadow:0 0 20px rgba(127,255,212,.5)}
+.m-links a.sec:focus-visible{
+  background: rgba(127,255,212,.18);
+  box-shadow: 0 0 0 2px var(--fg), 0 0 20px rgba(127,255,212,.4);
+}
 
 .m-foot{
   display:flex; justify-content:space-between;

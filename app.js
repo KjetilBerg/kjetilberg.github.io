@@ -179,7 +179,21 @@ document.addEventListener('keydown', e => {
     return;
   }
   if ($('modal').getAttribute('aria-hidden') === 'false') {
-    if (e.key === 'Escape') closeModal();
+    if (e.key === 'Escape') { closeModal(); return; }
+    if (e.key === 'ArrowUp')   { e.preventDefault(); $('m-output').scrollBy(0, -60); return; }
+    if (e.key === 'ArrowDown') { e.preventDefault(); $('m-output').scrollBy(0,  60); return; }
+    if (e.key === 'Tab') {
+      const links = [...$('m-links').querySelectorAll('a')];
+      e.preventDefault();
+      if (!links.length) return;
+      const idx = links.indexOf(document.activeElement);
+      // if focus is not on a link, start from beginning (or end for shift-tab)
+      const next = idx === -1
+        ? (e.shiftKey ? links.length - 1 : 0)
+        : (e.shiftKey ? (idx - 1 + links.length) % links.length : (idx + 1) % links.length);
+      links[next].focus();
+      return;
+    }
     return;
   }
   const n = tiles().length;
@@ -260,11 +274,23 @@ function openModal(p, i) {
 
   $('modal').setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  const firstLink = $('m-links').querySelector('a');
+  setTimeout(() => (firstLink || document.querySelector('.modal-card')).focus(), 50);
 }
 function closeModal() {
   $('modal').setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
 }
+// Re-trap focus when the browser tab regains focus while the modal is open
+window.addEventListener('focus', () => {
+  if ($('modal').getAttribute('aria-hidden') === 'false') {
+    const card = document.querySelector('.modal-card');
+    if (!card.contains(document.activeElement)) {
+      const firstLink = $('m-links').querySelector('a');
+      (firstLink || card).focus();
+    }
+  }
+});
 document.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) closeModal();
 });
