@@ -5,6 +5,10 @@ const TAGLINES = [
   "./ksl --list   # a collection of compiled curiosities",
   "./ksl --hint   # careful — one artifact is sealed",
   "./ksl --hello  # yes, recruiters welcome",
+  "./ksl --deps   # zero runtime dependencies, one opinion",
+  "./ksl --fetch  # retrieving artifacts from the stacks...",
+  "./ksl --why    # segfault in curiosity.c",
+  "./ksl --run    # process started. exit code: unknown",
 ];
 
 async function loadProjects() {
