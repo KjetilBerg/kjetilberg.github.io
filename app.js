@@ -290,6 +290,11 @@ function typeTag() {
 }
 
 // —— manifest pre block ——————————————————————
+function warningsLine() {
+  return debugState >= 3
+    ? `<span class="k">warnings</span> = <span class="v">0</span> <span class="c">// _classified.a: symbol resolved</span>`
+    : `<span class="k">warnings</span> = <span class="v">1</span> <span class="c">// _classified.a: symbol unresolved</span>`;
+}
 function renderManifest() {
   const now = new Date();
   const year = now.getFullYear();
@@ -299,7 +304,7 @@ function renderManifest() {
     `<span class="k">volumes</span>  = <span class="v">${projects.length + 1}</span>`,
     `<span class="k">hosting</span>  = <span class="v">"github pages"</span>`,
     `<span class="k">built</span>    = <span class="v">"${year}-by-hand"</span>`,
-    `<span class="k">warnings</span> = <span class="v">1</span> <span class="c">// bug detected, see below</span>`,
+    warningsLine(),
     `<span class="k">status</span>   = <span class="v">"open for work"</span>`,
   ];
   $('manifest').innerHTML = lines.join('\n');
@@ -452,6 +457,7 @@ document.addEventListener('keydown', e => {
 function unlockSecret() {
   const locked = document.querySelector('.tile.locked');
   if (!locked) return;
+  renderManifest();
   locked.classList.add('unlocked');
   locked.querySelector('.tile-name').firstChild.textContent = 'librarian';
   locked.querySelector('.tile-desc').textContent =
