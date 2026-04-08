@@ -1,9 +1,9 @@
 // Kjetil's Static Library // libksl.a
-// A small terminal-flavored catalogue with a bug-hunting minigame.
+// A terminal-flavoured catalogue with a hidden easter egg.
 
 const TAGLINES = [
   "./ksl --list   # a collection of compiled curiosities",
-  "./ksl --hint   # careful, there is a bug in here somewhere",
+  "./ksl --hint   # careful — one artifact is sealed",
   "./ksl --hello  # yes, recruiters welcome",
 ];
 
@@ -41,8 +41,10 @@ const slug = s => (s || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^
 // —— state ——————————————————————————————————
 let projects = [];
 let selected = 0;
-let bugsCaught = 0;
-const BUGS_TO_UNLOCK = 3;
+
+// —— debug state machine ————————————————————
+// 0 = untouched | 1 = filed | 2 = nm'd | 3 = unlocked
+let debugState = 0;
 
 // —— render tiles ————————————————————————————
 function makeTile(p, i) {
@@ -116,7 +118,12 @@ function makeLockedTile(i) {
     if (tile.classList.contains('unlocked')) {
       openModal(secretProject, i);
     } else {
-      showToast(`catch ${BUGS_TO_UNLOCK - bugsCaught} more bug${BUGS_TO_UNLOCK - bugsCaught === 1 ? '' : 's'} to unseal`);
+      const msgs = [
+        'sealed. inspect with the right tools.',
+        'one step closer. keep going.',
+        'symbol unresolved. link it.',
+      ];
+      showToast(msgs[Math.min(debugState, 2)]);
       tile.animate(
         [{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(0)'}],
         {duration:360, easing:'ease-out'}
@@ -130,7 +137,7 @@ const secretProject = {
   title: 'The Librarian',
   tag: 'easter egg',
   year: '∞',
-  description: "You caught every bug. The librarian tips his hat. Most visitors come for the catalogue and leave content; you stayed to play the game. If any of the artifacts on this wall made you curious about working together, the contact link below goes straight to my inbox. I answer faster after midnight.",
+  description: "You debugged the archive. The librarian tips his hat. Most visitors come for the catalogue and leave content; you stayed to poke around. If any of the artifacts on this wall made you curious about working together, the contact link below goes straight to my inbox. I answer faster after midnight.",
   repo: 'mailto:hello@example.com',
   demo: null,
   secret: true
@@ -316,13 +323,53 @@ const COMMANDS = {
   help: () => 'commands: help · ls · whoami · cat <name> · run <name> · hint · clear · sudo',
   ls:   () => projects.map((p, i) => `${hex(i + 1)}  ${slug(p.title)}.a`).join('  '),
   whoami: () => 'visitor @ libksl.a — welcome, stay as long as you like',
-  hint: () => 'try catching the little thing that scurries across the screen',
+  hint: () => 'inspect the sealed object. you know the tools.',
   clear: () => { showToast('screen is already pretty clean'); return ''; },
   sudo: () => 'nice try.',
-  make: (arg) => arg === 'secret' ? 'no shortcuts. catch the bugs.' : `make: nothing to do for '${arg || ''}'`,
+  make: (arg) => arg === 'secret' ? 'make: nothing to link yet. try file(1).' : `make: nothing to do for '${arg || ''}'`,
   cat:  (arg) => runByName(arg, 'cat'),
   run:  (arg) => runByName(arg, 'run'),
   open: (arg) => runByName(arg, 'open'),
+  file: (arg) => {
+    if (!arg) return 'file: missing argument';
+    const target = arg.replace(/\.a$/, '').toLowerCase();
+    if (target === '_classified') {
+      if (debugState >= 1) return 'file: _classified.a: ELF 64-bit LSB, stripped.';
+      debugState = 1; updateDebugBar();
+      return 'file: _classified.a: ELF 64-bit LSB, stripped. try: nm _classified';
+    }
+    if (projects.some(p => slug(p.title) === target))
+      return `file: ${target}.a: current ar archive, not stripped`;
+    return `file: ${arg}: no such file`;
+  },
+  nm: (arg) => {
+    if (!arg) return 'nm: missing argument';
+    const target = arg.replace(/\.a$/, '').toLowerCase();
+    if (target === '_classified') {
+      if (debugState < 1) return 'nm: _classified.a: not yet inspected. try file first.';
+      if (debugState >= 2) return 'nm: _classified.a: 1 undefined symbol: _librarian.';
+      debugState = 2; updateLockedTileSym(); updateDebugBar();
+      return 'nm: _classified.a: 1 undefined symbol: _librarian. try: link _classified';
+    }
+    const p = projects.find(pp => slug(pp.title) === target);
+    if (p) return `nm: ${target}.a: ${(p.title.length + 7)} symbols, no undefined references`;
+    return `nm: ${arg}: no such file`;
+  },
+  link: (arg) => {
+    if (!arg) return 'link: missing argument';
+    const target = arg.replace(/\.a$/, '').toLowerCase();
+    if (target === '_classified') {
+      if (debugState < 2) return 'link: _classified.a: unresolved symbols. run nm first.';
+      if (debugState >= 3) return 'link: _classified.a: already linked.';
+      debugState = 3; updateDebugBar();
+      showToast('link: symbol resolved. seal released.', 3600);
+      setTimeout(unlockSecret, 900);
+      return '';
+    }
+    if (projects.some(p => slug(p.title) === target))
+      return `link: ${target}.a: nothing to resolve`;
+    return `link: ${arg}: no such object`;
+  },
 };
 function runByName(arg, verb) {
   if (!arg) return `${verb}: missing argument`;
@@ -335,6 +382,7 @@ function runByName(arg, verb) {
       openModal(secretProject, projects.length);
       return `${verb}: opened _classified.a`;
     }
+    if (verb === 'cat') return 'binary object. readable with file(1).';
     return `${verb}: permission denied (sealed)`;
   }
   return `${verb}: ${target}.a: no such artifact`;
@@ -363,51 +411,37 @@ cli.addEventListener('keydown', e => {
   }
 });
 
-// —— the bug game ————————————————————————————
-const bug = $('bug');
-let bugAlive = false;
-let bugTimer;
-
-function spawnBug() {
-  if (bugAlive || bugsCaught >= BUGS_TO_UNLOCK) return;
-  bugAlive = true;
-  bug.classList.remove('squashed');
-  bug.style.top = (10 + Math.random() * 70) + 'vh';
-  bug.classList.add('alive');
-  bug.setAttribute('aria-hidden', 'false');
-
-  const end = () => {
-    if (!bugAlive) return;
-    bugAlive = false;
-    bug.classList.remove('alive');
-    bug.setAttribute('aria-hidden', 'true');
-    scheduleBug();
-  };
-  bug.addEventListener('animationend', end, { once: true });
+// —— debug bar helpers ———————————————————————
+function updateDebugBar() {
+  const el = $('bug-count');
+  if (debugState === 0) el.textContent = 'DEBUG\u00a00/3';
+  else if (debugState === 1) el.textContent = 'DEBUG\u00a01/3';
+  else if (debugState === 2) el.textContent = 'DEBUG\u00a02/3';
+  else el.textContent = 'SYMBOLS\u00a0RESOLVED';
+}
+function updateLockedTileSym() {
+  const sym = document.querySelector('.tile.locked .sym');
+  if (sym) sym.textContent = 'sym: 1 (unresolved)';
 }
 
-function scheduleBug() {
-  clearTimeout(bugTimer);
-  if (bugsCaught >= BUGS_TO_UNLOCK) return;
-  const delay = 8000 + Math.random() * 14000;
-  bugTimer = setTimeout(spawnBug, delay);
-}
-
-bug.addEventListener('click', (e) => {
-  if (!bugAlive) return;
-  e.stopPropagation();
-  bugAlive = false;
-  bug.classList.remove('alive');
-  bug.classList.add('squashed');
-  bugsCaught++;
-  $('bug-count').textContent = `BUGS CAUGHT ${bugsCaught}/${BUGS_TO_UNLOCK}`;
-  const remaining = BUGS_TO_UNLOCK - bugsCaught;
-  if (remaining > 0) {
-    showToast(`got one. ${remaining} to go.`, 2400);
-    setTimeout(scheduleBug, 5000);
+// —— konami code ——————————————————————————————
+const KONAMI = ['ArrowUp','ArrowUp','ArrowDown','ArrowDown',
+                'ArrowLeft','ArrowRight','ArrowLeft','ArrowRight','b','a'];
+let konamiIdx = 0;
+document.addEventListener('keydown', e => {
+  if (document.activeElement === $('cli')) return;
+  if (e.key === KONAMI[konamiIdx]) {
+    konamiIdx++;
+    if (konamiIdx === KONAMI.length) {
+      konamiIdx = 0;
+      if (debugState < 3) {
+        debugState = 3; updateDebugBar();
+        showToast('authentication override. clearance granted.', 4000);
+        setTimeout(unlockSecret, 900);
+      }
+    }
   } else {
-    showToast('the last bug is caught. the seal loosens…', 3600);
-    setTimeout(unlockSecret, 900);
+    konamiIdx = e.key === KONAMI[0] ? 1 : 0;
   }
 });
 
@@ -435,5 +469,4 @@ function unlockSecret() {
   renderGrid();
   typeTag();
   tickClock();
-  scheduleBug();
 })();

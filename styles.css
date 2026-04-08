@@ -514,34 +514,4 @@ input{font:inherit; color:inherit; background:none; border:0; outline:0}
   animation:blink 1s steps(2) infinite;
 }
 
-/* —— the bug —————————————————————————————— */
-.bug{
-  position:fixed; left:-40px; top:50%; z-index:90;
-  color:var(--amber);
-  pointer-events:auto;
-  opacity:0;
-  transition: opacity .3s ease;
-  filter: drop-shadow(0 0 4px rgba(232,197,71,.5));
-  cursor:crosshair;
-}
-.bug.alive{opacity:1; animation: scuttle 11s linear forwards}
-.bug.squashed{
-  animation: squash .4s ease-out forwards !important;
-  color:var(--red);
-  filter: drop-shadow(0 0 8px rgba(255,107,91,.7));
-}
-@keyframes scuttle{
-  0%  {transform: translate(0, 0) rotate(10deg)}
-  25% {transform: translate(28vw, -4vh) rotate(-15deg)}
-  50% {transform: translate(55vw, 6vh) rotate(20deg)}
-  75% {transform: translate(80vw, -3vh) rotate(-10deg)}
-  100%{transform: translate(108vw, 4vh) rotate(15deg)}
-}
-@keyframes squash{
-  to{ transform: scale(2.2) rotate(45deg); opacity:0 }
-}
-.bug svg{ animation: wiggle .18s linear infinite }
-@keyframes wiggle{
-  0%,100%{transform:rotate(-4deg)}
-  50%    {transform:rotate(4deg)}
-}
+
