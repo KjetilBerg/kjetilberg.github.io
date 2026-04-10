@@ -1,22 +1,15 @@
-# Kjetil's Static Library // libksl.a  (alt2)
+# Kjetil's Static Library // libksl.a
 
-An alternate take on the static library: a CRT-green terminal with each project
-compiled into an "artifact" (`name.a`). Recruiter-friendly up front, with a
-small bug-hunting minigame hidden in plain sight.
+A CRT terminal portfolio. Each project is presented as a compiled
+artifact (`name.a`) in an archive - browsable by mouse, keyboard, or
+command line. Check it out at [GitHub Pages](https://kjetilberg.github.io/ksl/).
 
-## Files
-
-```
-index.html      // markup: top bar, hero, grid, cli, modal, bug sprite
-styles.css      // phosphor / amber palette, CRT scanlines, tile styling
-app.js          // tiles, keyboard nav, cli, typing hero, bug game
-projects.json   // project list (title / year / tag / description / repo / demo)
-```
+> **Note:** nothing here is actually compiled or linked. `.a` is the
+> aesthetic, not the build system.
 
 ## Adding a project
 
-Append an object to `projects.json`. Only `title` and `description` are
-strictly required.
+Projects are defined in `projects.json`. They are formatted according to the following schema. Only `title` and `description` are strictly required.
 
 ```json
 {
@@ -29,20 +22,12 @@ strictly required.
 }
 ```
 
-## Interaction map
+## Interactions
 
 - **Mouse / touch:** click any tile to open the man-page style detail view.
 - **Keyboard:** `← ↑ → ↓` move the cursor, `Enter` opens, `Esc` closes.
-- **`/`** focuses the command line at the bottom.
-- **Commands:** `help`, `ls`, `whoami`, `cat <name>`, `run <name>`, `hint`,
-  `clear`, `make secret`, `sudo`. The cli has `↑`/`↓` history.
-- **The bug:** every 10–20 seconds a small amber bug scuttles across the
-  screen. Click it to catch it. Three catches unseal the hidden
-  `_classified.a` artifact — an easter-egg card that invites the visitor to
-  get in touch.
-
-The game is entirely optional. A recruiter who never reads this file still
-sees a clean, keyboard-navigable catalogue with clear links out.
+- **CLI:** `/` focuses the command line at the bottom. Use `help` for a list of commands. The CLI has a few secrets, so experiment with it! It also supports command history with `↑`/`↓`.
+- **Hidden artifact:** one tile in the archive is sealed. The CLI will walk you through resolving it (try `make secret`) - or use the Konami code.
 
 ## Running locally
 
@@ -54,11 +39,3 @@ python -m http.server 8080
 ```
 
 Then open `http://localhost:8080/`.
-
-## Deploy to GitHub Pages
-
-1. Commit these files to a repo (root or a subfolder).
-2. Settings → Pages → **Deploy from a branch**, choose `main` / root.
-3. The site publishes at `https://<user>.github.io/<repo>/`.
-
-No build step, no dependencies.
