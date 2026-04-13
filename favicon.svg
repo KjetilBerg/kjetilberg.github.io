@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <!-- Multi-layer phosphor glow -->
+    <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="blur1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.6" result="blur2"/>
+      <feMerge>
+        <feMergeNode in="blur1"/>
+        <feMergeNode in="blur2"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- CRT scanline stripe: 2px gap + 1px dark, repeating -->
+    <pattern id="scan" patternUnits="userSpaceOnUse" width="32" height="3">
+      <rect width="32" height="2" fill="none"/>
+      <rect y="2" width="32" height="1" fill="black" opacity="0.28"/>
+    </pattern>
+
+    <!-- Ambient amber radial glow -->
+    <radialGradient id="bgGlow" cx="50%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#e8c547" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#07090a" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Vignette: transparent center → dark corners -->
+    <radialGradient id="vig" cx="50%" cy="50%" r="70%">
+      <stop offset="55%" stop-color="transparent"/>
+      <stop offset="100%" stop-color="black" stop-opacity="0.55"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Deep near-black background -->
+  <rect width="32" height="32" fill="#07090a"/>
+
+  <!-- Phosphor warmth from center -->
+  <rect width="32" height="32" fill="url(#bgGlow)"/>
+
+  <!-- Prompt chevron ">" — two arms meeting at a vertex -->
+  <g stroke="#e8c547" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#glow)">
+    <polyline points="7,8 15,16 7,24"/>
+  </g>
+
+  <!-- Block cursor "█" — filled rect, same phosphor amber -->
+  <rect x="20" y="9" width="6" height="14" fill="#e8c547" filter="url(#glow)"/>
+
+  <!-- CRT scanlines overlay -->
+  <rect width="32" height="32" fill="url(#scan)" opacity="0.5"/>
+
+  <!-- Vignette -->
+  <rect width="32" height="32" fill="url(#vig)"/>
+</svg>
