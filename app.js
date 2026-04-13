@@ -141,9 +141,9 @@ const secretProject = {
   title: 'The Librarian',
   tag: 'easter egg',
   year: '∞',
-  description: "You debugged the archive. The librarian tips his hat. Most visitors come for the catalogue and leave content; you stayed to poke around. If any of the artifacts on this wall made you curious about working together, the contact link below goes straight to my inbox. I answer faster after midnight.",
-  repo: 'mailto:hello@example.com',
-  demo: null,
+  description: "You debugged the archive. The librarian tips his hat. Most visitors come for the catalogue and leave content; you stayed to poke around. He slides two things across the desk without a word: his dossier, and a key to the back room.",
+  cv: '/cv?source=librarian',
+  github: 'https://github.com/kjetilberg',
   secret: true
 };
 
@@ -259,17 +259,23 @@ function openModal(p, i) {
 
   const links = $('m-links');
   links.innerHTML = '';
-  if (p.demo) {
-    links.appendChild(el('a', { href: p.demo, target: '_blank', rel: 'noopener' }, '[ ./run  live demo ]'));
-  }
-  if (p.repo) {
-    const isMail = p.repo.startsWith('mailto:');
-    links.appendChild(el('a', {
-      class: 'sec',
-      href: p.repo,
-      target: isMail ? '_self' : '_blank',
-      rel: 'noopener'
-    }, isMail ? '[ mail  write to librarian ]' : '[ cat   source ]'));
+  if (p.secret) {
+    if (p.cv) {
+      links.appendChild(el('a', { href: p.cv, target: '_blank', rel: 'noopener' },
+        '[ cat   dossier.pdf ]'));
+    }
+    if (p.github) {
+      links.appendChild(el('a', { class: 'sec', href: p.github, target: '_blank', rel: 'noopener' },
+        '[ ls    ~/github ]'));
+    }
+  } else {
+    if (p.demo) {
+      links.appendChild(el('a', { href: p.demo, target: '_blank', rel: 'noopener' }, '[ ./run  live demo ]'));
+    }
+    if (p.repo) {
+      links.appendChild(el('a', { class: 'sec', href: p.repo, target: '_blank', rel: 'noopener' },
+        '[ cat   source ]'));
+    }
   }
 
   $('modal').setAttribute('aria-hidden', 'false');
