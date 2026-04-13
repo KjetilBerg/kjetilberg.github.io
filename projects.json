@@ -1,82 +1,18 @@
 [
   {
-    "title": "Cartograph of Small Weather",
-    "year": "2025",
-    "tag": "visualization",
-    "description": "A tiny interactive map that turns local forecasts into drifting watercolor fields. Built to see whether weather, drawn slowly, feels less like data and more like mood.",
-    "repo": "https://github.com/kjetilberg/cartograph-weather",
-    "demo": "https://kjetilberg.github.io/cartograph-weather/"
+    "title": "CV",
+    "year": "2026",
+    "tag": "portfolio",
+    "description": "An interactive CV styled as a classified dossier. Built with vanilla HTML/CSS/JS, with a custom section selector and PDF export.",
+    "repo": "https://github.com/kjetilberg-labs/cv",
+    "demo": "https://kjetilberg-labs.github.io/cv/"
   },
   {
-    "title": "Tape Machine",
-    "year": "2024",
-    "tag": "audio",
-    "description": "An in-browser four-track recorder that pretends to be a battered cassette deck. Wobble, hiss, and saturation are not effects — they are the instrument.",
-    "repo": "https://github.com/kjetilberg/tape-machine",
-    "demo": "https://kjetilberg.github.io/tape-machine/"
-  },
-  {
-    "title": "Quiet Terminal",
-    "year": "2024",
-    "tag": "tool",
-    "description": "A minimal writing terminal that hides everything except the next sentence. Designed for the middle of the night, when the rest of the computer is a distraction.",
-    "repo": "https://github.com/kjetilberg/quiet-terminal",
-    "demo": "https://kjetilberg.github.io/quiet-terminal/"
-  },
-  {
-    "title": "Glyph Garden",
-    "year": "2025",
-    "tag": "generative",
-    "description": "Seeds become alphabets. Each visit grows a fresh typeface from a handful of rules, then lets you print the results as an SVG specimen sheet.",
-    "repo": "https://github.com/kjetilberg/glyph-garden",
-    "demo": "https://kjetilberg.github.io/glyph-garden/"
-  },
-  {
-    "title": "Pocket Observatory",
-    "year": "2023",
-    "tag": "science",
-    "description": "A pared-down star chart that only shows what is overhead, right now, from wherever you happen to be. No accounts, no clutter — just the sky and its names.",
-    "repo": "https://github.com/kjetilberg/pocket-observatory",
-    "demo": "https://kjetilberg.github.io/pocket-observatory/"
-  },
-  {
-    "title": "Ledger of Tiny Wins",
-    "year": "2025",
-    "tag": "habit",
-    "description": "A local-first journal for the smallest victories of the day. Stored entirely in your browser; exports as a hand-set PDF pamphlet at the end of each month.",
-    "repo": "https://github.com/kjetilberg/tiny-wins",
-    "demo": "https://kjetilberg.github.io/tiny-wins/"
-  },
-  {
-    "title": "Marginalia",
-    "year": "2024",
-    "tag": "reading",
-    "description": "A browser extension that treats the margins of any web page as a place to leave drawings, arrows, and small notes. The internet, but annotatable again.",
-    "repo": "https://github.com/kjetilberg/marginalia",
-    "demo": "https://kjetilberg.github.io/marginalia/"
-  },
-  {
-    "title": "Slow Search",
-    "year": "2023",
-    "tag": "experiment",
-    "description": "A search engine that deliberately takes its time. Results arrive one at a time, paced like a librarian walking a stack — a small protest against instant everything.",
-    "repo": "https://github.com/kjetilberg/slow-search",
-    "demo": "https://kjetilberg.github.io/slow-search/"
-  },
-  {
-    "title": "Constellation Kit",
-    "year": "2025",
-    "tag": "toy",
-    "description": "Drag points on a canvas; the kit invents a myth around whatever shape you make. Half joke, half writing prompt, fully self-contained.",
-    "repo": "https://github.com/kjetilberg/constellation-kit",
-    "demo": "https://kjetilberg.github.io/constellation-kit/"
-  },
-  {
-    "title": "Postscript",
-    "year": "2024",
-    "tag": "letter",
-    "description": "A tool for writing letters you will never send. Seals them, timestamps them, and buries them in your own local vault to dig up a year from now.",
-    "repo": "https://github.com/kjetilberg/postscript",
-    "demo": "https://kjetilberg.github.io/postscript/"
+    "title": "Bergen pCT",
+    "year": "2026",
+    "tag": "research",
+    "description": "A visual introduction to the Bergen pCT project. What it is, and what role I played in it.",
+    "repo": "https://github.com/kjetilberg-labs/bergen-pct",
+    "demo": "https://kjetilberg-labs.github.io/bergen-pct/"
   }
 ]
