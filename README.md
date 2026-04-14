@@ -2,7 +2,7 @@
 
 A CRT terminal portfolio. Each project is presented as a compiled
 artifact (`name.a`) in an archive - browsable by mouse, keyboard, or
-command line. Check it out at [GitHub Pages](https://kjetilberg.github.io/ksl/).
+command line. Check it out at [GitHub Pages](https://kjetilberg.github.io/).
 
 > **Note:** nothing here is actually compiled or linked. `.a` is the
 > aesthetic, not the build system.
