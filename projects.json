@@ -14,5 +14,13 @@
     "description": "A visual introduction to the Bergen pCT project. What it is, and what role I played in it.",
     "repo": "https://github.com/kjetilberg-labs/bergen-pct",
     "demo": "https://kjetilberg-labs.github.io/bergen-pct/"
+  },
+  {
+    "title": "17. Mai-Festen!",
+    "year": "2026",
+    "tag": "fun",
+    "description": "A fun little collecting game to celebrate Norway's national day. Features some cool facts too!",
+    "repo": "https://github.com/kjetilberg-labs/17mai-festen",
+    "demo": "https://kjetilberg-labs.github.io/17mai-festen/"
   }
 ]
